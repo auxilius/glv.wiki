@@ -1,4 +1,4 @@
-to use a library, interface is provided in file glviewer.h
+this sample program shows how to add one model and its elements to the viewer, and single texture with the line output which tracks id of a texture.
 
 
     void main(void) {
@@ -23,7 +23,7 @@ to use a library, interface is provided in file glviewer.h
         // specify how elements will be rendered in the viewer
         glv::modelElement("Test Cube Model", GL_TRIANGLES, 16, indexBuff); 
   
-        // load some your texture
+        // load your texture
         Gluint texID = myLoadNiceTexture(); 
         // enable to display a texture defining it's ID
         glv::setTexture("Some Nice Texture", texID); 
