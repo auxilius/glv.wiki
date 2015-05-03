@@ -6,21 +6,30 @@ to use a library, interface is provided in file glviewer.h
         HGLRC myGLRC;
         HDC myDC;
 
-        myStartOpenGL(&myGLRC, &myDC); // your procedure for context cration
-  
-        glv::init("./glv_files/", myGLRC, myHDC); // initialize the viewing window and set path where files will be stored
+        // your procedure for context cration
+        myStartOpenGL(&myGLRC, &myDC); 
+        
+        // initialize the viewing window and set path where files will be stored
+        glv::init("./glv_files/", myGLRC, myHDC);         
         glv::show(); // show the viewer window
+   
+        // create your buffer with 8 vertices = cube
+        GLuint vertBuf = myCubeVertexBuffer(); 
+        // add the model into viewer and assign it with caption
+        glv::setModel("Test Cube Model", 8, vertBuff); 
   
-        GLuint vertBuf = myCubeVertexBuffer(); // create some buffer with 8 cube vertices
-        glv::setModel("Test Cube Model", 8, vertBuff); // add a model and assign it with caption
+        // get the buffer with indexes = 16 triangles for cube
+        GLuint indexBuf = myCubeIndexBuffer(); 
+        // specify how elements will be rendered in the viewer
+        glv::modelElement("Test Cube Model", GL_TRIANGLES, 16, indexBuff); 
   
-        GLuint indexBuf = myCubeIndexBuffer(); // get the buffer with cube indexes - 16 triangles
-        glv::modelElement("Test Cube Model", GL_TRIANGLES, 16, indexBuff); // specify how elements will be rendered in the viewer
+        // load some your texture
+        Gluint texID = myLoadNiceTexture(); 
+        // enable to display a texture defining it's ID
+        glv::setTexture("Some Nice Texture", texID); 
   
-        Gluint texID = myLoadNiceTexture(); // load some your texture
-        glv::setTexture("Some Nice Texture", texID); // enable to display a texture defining it's ID
-  
-        glv::setLine("Texture ID", "texture id is %u", &texID); // set a value tracker to watch the variable 'texID'
+        // set a value tracker to watch the variable 
+        glv::setLine("Texture ID", "texture id is %u", &texID); 'texID'
   
         while(true)
             ; // loop this thread forever and view resources
